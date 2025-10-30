@@ -1,0 +1,23 @@
+version: "3.8"
+
+services:
+  # Defines the Next.js phone book application service
+  phonebook-app:
+    # Use the current directory to build the image using the Dockerfile
+    build: .
+    
+    # Assigns a readable name to the running container
+    container_name: phonebook
+    
+    # Maps host port 3000 to the container's internal port 8080
+    # (where the Next.js production server is configured to run via ENV PORT 8080)
+    ports:
+      - "3000:3000"
+      
+    # Loads environment variables (like MONGODB_URI) from your local file
+    # NOTE: Ensure you have your MONGODB_URI defined in .env.local
+    env_file:
+      - .env.local
+      
+    # Ensures the container restarts if it crashes
+    restart: always
